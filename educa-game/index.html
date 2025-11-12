@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educa-Game — Jogos Educativos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">🎮 Educa-Game</h1>
+            <p class="tagline">Jogos Educativos Interativos</p>
+        </div>
+    </header>
+
+    <!-- Menu de Navegação -->
+    <nav class="menu">
+        <button class="menu-btn active" data-game="home">🏠 Início</button>
+        <button class="menu-btn" data-game="word-search">🧩 Caça-Palavras</button>
+        <button class="menu-btn" data-game="memory">🃏 Memória</button>
+        <button class="menu-btn" data-game="anagrams">💬 Anagramas</button>
+        <button class="menu-btn" data-game="crossword">📝 Palavras Cruzadas</button>
+    </nav>
+
+    <!-- Container Principal -->
+    <main class="container">
+        <!-- Seção Inicial (Home) -->
+        <section id="home" class="game-section active">
+            <div class="welcome-content">
+                <h2>Bem-vindo ao Educa-Game! 🎉</h2>
+                <p>Uma plataforma divertida e educativa com jogos interativos para desenvolver suas habilidades!</p>
+                
+                <div class="games-grid">
+                    <div class="game-card" onclick="switchGame('word-search')">
+                        <div class="game-icon">🧩</div>
+                        <h3>Caça-Palavras</h3>
+                        <p>Encontre as palavras ocultas na grade!</p>
+                    </div>
+                    
+                    <div class="game-card" onclick="switchGame('memory')">
+                        <div class="game-icon">🃏</div>
+                        <h3>Jogo da Memória</h3>
+                        <p>Combine as cartas e teste sua memória!</p>
+                    </div>
+                    
+                    <div class="game-card" onclick="switchGame('anagrams')">
+                        <div class="game-icon">💬</div>
+                        <h3>Anagramas</h3>
+                        <p>Embaralhe as letras e forme a palavra correta!</p>
+                    </div>
+                    
+                    <div class="game-card" onclick="switchGame('crossword')">
+                        <div class="game-icon">📝</div>
+                        <h3>Palavras Cruzadas</h3>
+                        <p>Preencha as letras de acordo com as dicas!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jogo: Caça-Palavras -->
+        <section id="word-search" class="game-section">
+            <div class="game-header">
+                <h2>🧩 Caça-Palavras</h2>
+                <p>Encontre todas as palavras ocultas na grade!</p>
+            </div>
+            
+            <div class="game-content">
+                <div class="word-search-container">
+                    <div id="wordSearchGrid" class="word-search-grid"></div>
+                </div>
+                
+                <div class="word-search-sidebar">
+                    <h3>Palavras para Encontrar:</h3>
+                    <div id="wordList" class="word-list"></div>
+                    <button class="btn btn-primary" onclick="resetWordSearch()">🔄 Novo Jogo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jogo: Memória -->
+        <section id="memory" class="game-section">
+            <div class="game-header">
+                <h2>🃏 Jogo da Memória</h2>
+                <p>Clique nas cartas e encontre os pares!</p>
+            </div>
+            
+            <div class="game-content">
+                <div class="memory-stats">
+                    <p>Tentativas: <span id="memoryAttempts">0</span></p>
+                    <p>Pares Encontrados: <span id="memoryMatches">0</span> / 8</p>
+                </div>
+                
+                <div id="memoryGrid" class="memory-grid"></div>
+                
+                <button class="btn btn-primary" onclick="resetMemory()">🔄 Novo Jogo</button>
+            </div>
+        </section>
+
+        <!-- Jogo: Anagramas -->
+        <section id="anagrams" class="game-section">
+            <div class="game-header">
+                <h2>💬 Jogo de Anagramas</h2>
+                <p>Embaralhe as letras e forme a palavra correta!</p>
+            </div>
+            
+            <div class="game-content">
+                <div class="anagrams-container">
+                    <div class="anagrams-hint">
+                        <p><strong>Dica:</strong> <span id="anagramHint">Dica aparecerá aqui</span></p>
+                    </div>
+                    
+                    <div class="anagrams-letters">
+                        <p><strong>Embaralhe as letras:</strong></p>
+                        <div id="anagramLetters" class="letter-buttons"></div>
+                    </div>
+                    
+                    <div class="anagrams-answer">
+                        <p><strong>Sua resposta:</strong></p>
+                        <div id="anagramAnswer" class="answer-display"></div>
+                    </div>
+                    
+                    <div class="anagrams-feedback">
+                        <p id="anagramFeedback"></p>
+                    </div>
+                    
+                    <div class="anagrams-buttons">
+                        <button class="btn btn-secondary" onclick="resetAnagramLetters()">🔄 Embaralhar</button>
+                        <button class="btn btn-primary" onclick="submitAnagram()">✓ Confirmar</button>
+                        <button class="btn btn-success" onclick="nextAnagram()">➜ Próxima Palavra</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jogo: Palavras Cruzadas -->
+        <section id="crossword" class="game-section">
+            <div class="game-header">
+                <h2>📝 Palavras Cruzadas</h2>
+                <p>Preencha as letras de acordo com as dicas!</p>
+            </div>
+            
+            <div class="game-content">
+                <div class="crossword-container">
+                    <div class="crossword-grid-wrapper">
+                        <div id="crosswordGrid" class="crossword-grid"></div>
+                    </div>
+                    
+                    <div class="crossword-clues">
+                        <div class="clues-section">
+                            <h3>📍 Horizontais</h3>
+                            <div id="horizontalClues" class="clues-list"></div>
+                        </div>
+                        
+                        <div class="clues-section">
+                            <h3>⬇️ Verticais</h3>
+                            <div id="verticalClues" class="clues-list"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="resetCrossword()">🔄 Novo Jogo</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <p>Educa-Game © 2025 — Aprender brincando é o melhor jeito de evoluir. 🌟</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
